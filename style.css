@@ -1,0 +1,274 @@
+:root {
+  --bg-dark: #0a0a1a;
+  --neon-green: #00ff88;
+  --neon-cyan: #00e5ff;
+  --neon-red: #ff2255;
+  --neon-purple: #b44aff;
+  --glass-bg: rgba(10, 10, 26, 0.7);
+  --glass-border: rgba(0, 229, 255, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  color: white;
+  font-family: 'Outfit', sans-serif;
+}
+
+video {
+  display: none; /* Video is hidden, we draw it to canvas instead */
+}
+
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* UI Overlays */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.score-panel {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  display: flex;
+  flex-direction: column;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+}
+
+.score-panel .label {
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+}
+
+#score-display {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--neon-green);
+  text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+  transition: transform 0.1s ease;
+}
+
+.score-bounce {
+  transform: scale(1.3);
+}
+
+.lives-panel {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-size: 2rem;
+  letter-spacing: 0.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 34, 85, 0.3);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 0 20px rgba(255, 34, 85, 0.1);
+}
+
+#combo-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: #ffdd00;
+  text-shadow: 0 0 20px #ffdd00;
+  animation: floatUp 1s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translate(-50%, -10%); opacity: 0; scale: 0.5; }
+  20% { opacity: 1; scale: 1.2; }
+  80% { opacity: 1; scale: 1; }
+  100% { transform: translate(-50%, -100%); opacity: 0; }
+}
+
+/* Screens */
+.overlay-screen {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: rgba(10, 10, 26, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 3rem;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 50px rgba(0, 229, 255, 0.1);
+}
+
+#start-screen {
+  max-width: 600px;
+}
+
+.glitch-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: white;
+  position: relative;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 20px var(--neon-cyan);
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #aaa;
+  margin-bottom: 2rem;
+}
+
+.permission-prompt {
+  background: rgba(0,0,0,0.4);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px dashed var(--neon-cyan);
+}
+
+.permission-prompt p {
+  margin-bottom: 1rem;
+  color: var(--neon-cyan);
+}
+
+.neon-btn {
+  background: transparent;
+  color: var(--neon-green);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding: 1rem 2.5rem;
+  border: 2px solid var(--neon-green);
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.3), inset 0 0 10px rgba(0, 255, 136, 0.1);
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.neon-btn:hover {
+  background: var(--neon-green);
+  color: var(--bg-dark);
+  box-shadow: 0 0 30px var(--neon-green), inset 0 0 15px white;
+}
+
+#game-over-screen {
+  border-color: rgba(255, 34, 85, 0.5);
+  box-shadow: 0 0 50px rgba(255, 34, 85, 0.2);
+}
+
+.danger-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 5rem;
+  font-weight: 900;
+  color: var(--neon-red);
+  text-shadow: 0 0 20px var(--neon-red);
+  margin-bottom: 1rem;
+}
+
+.cause {
+  font-size: 1.5rem;
+  color: #ff88aa;
+  margin-bottom: 2rem;
+}
+
+.final-score {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+#final-score-display {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  color: var(--neon-green);
+}
+
+.pulse {
+  animation: pulseAnim 1.5s infinite;
+}
+
+@keyframes pulseAnim {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+/* Shake animation for bad hit */
+.shake-screen {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-10px, 0, 0); }
+  20%, 80% { transform: translate3d(12px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-14px, 0, 0); }
+  40%, 60% { transform: translate3d(14px, 0, 0); }
+}
+
+/* Red flash overlay */
+.flash-red {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 0, 0, 0.4);
+  z-index: 5;
+  pointer-events: none;
+  animation: flashFade 0.5s forwards;
+}
+
+@keyframes flashFade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

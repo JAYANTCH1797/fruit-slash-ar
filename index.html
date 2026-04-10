@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fruit Slash AR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <!-- Hidden video element for webcam feed -->
+    <video id="webcam" autoplay playsinline></video>
+
+    <!-- Main Game Canvas -->
+    <div id="game-container">
+      <canvas id="game-canvas"></canvas>
+      
+      <!-- HUD (Heads Up Display) -->
+      <div id="hud" class="hidden">
+        <div class="score-panel">
+          <span class="label">SCORE</span>
+          <span id="score-display">0</span>
+        </div>
+        
+        <div class="lives-panel" id="lives-display">
+          ❤️❤️❤️
+        </div>
+
+        <div id="combo-display" class="hidden">
+          Combo x2!
+        </div>
+      </div>
+
+      <!-- Start Screen -->
+      <div id="start-screen" class="glass-panel overlay-screen">
+        <h1 class="glitch-text" data-text="FRUIT SLASH AR">FRUIT SLASH AR</h1>
+        <p class="subtitle">Use your palm to slash fruits. Avoid insects & garbage!</p>
+        
+        <div class="permission-prompt">
+          <p>⚠️ Requires Webcam Access for Hand Tracking</p>
+          <button id="start-btn" class="neon-btn">START GAME</button>
+        </div>
+        
+        <p id="loading-text" class="hidden pulse">Loading AI Models...</p>
+      </div>
+
+      <!-- Game Over Screen -->
+      <div id="game-over-screen" class="glass-panel overlay-screen hidden">
+        <h1 class="danger-text">GAME OVER</h1>
+        <p class="cause" id="death-cause">You slashed a bomb!</p>
+        <div class="final-score">
+          Final Score: <span id="final-score-display">0</span>
+        </div>
+        <button id="restart-btn" class="neon-btn">PLAY AGAIN</button>
+      </div>
+      
+    </div>
+
+    <!-- MediaPipe Vision (Latest CDN approach from our plan) -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
