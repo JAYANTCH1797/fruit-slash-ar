@@ -8,9 +8,9 @@ An Augmented Reality browser game blending **Fruit Ninja** and **Tetris** mechan
 
 ### 🎥 Gameplay Video
 *(Download or play the raw file from the repository)*
-[Download/Watch Demo Video](./demo-video.mov)
+[Download/Watch Demo Video](./demo-video.mp4)
 
-<video src="./demo-video.mov" width="600" controls autoplay muted loop title="Fruit Slash AR Gameplay"></video>
+<video src="./demo-video.mp4" width="600" controls autoplay muted loop title="Fruit Slash AR Gameplay"></video>
 
 ---
 
